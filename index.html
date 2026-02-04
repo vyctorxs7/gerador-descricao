@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gerador de Descrição</title>
+
+<style>
+body{
+  margin:0;
+  background:#0b0b0b;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+}
+.container{
+  display:flex;
+  gap:30px;
+  padding:30px;
+}
+.painel{
+  width:320px;
+  background:#111;
+  border-radius:14px;
+  padding:20px;
+}
+.painel h2{
+  text-align:center;
+  margin-top:0;
+}
+label{
+  display:block;
+  margin-top:12px;
+  font-size:13px;
+}
+input, textarea{
+  width:100%;
+  background:#1a1a1a;
+  border:1px solid #333;
+  color:#fff;
+  padding:8px;
+  border-radius:6px;
+}
+textarea{
+  resize:vertical;
+  min-height:70px;
+}
+.check{
+  margin-top:15px;
+}
+.preview-area{
+  flex:1;
+}
+.output textarea{
+  width:100%;
+  height:200px;
+  background:#000;
+  color:#00ff66;
+  border:1px solid #333;
+  border-radius:8px;
+  padding:12px;
+}
+button{
+  margin-top:12px;
+  width:100%;
+  padding:10px;
+  background:#1e90ff;
+  border:none;
+  color:#fff;
+  font-weight:bold;
+  border-radius:8px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="painel">
+  <h2>Gerador de Descrição</h2>
+
+  <label>Título</label>
+  <input id="titulo" value="MAX TELA 💙">
+
+  <label>Texto da barra superior</label>
+  <input id="textoBarra" value="Plano Standard • Tela Privada • Entrega Imediata">
+
+  <label>Cor da borda da barra</label>
+  <input type="color" id="corBarraBorda" value="#2a2f3a">
+
+  <label>Cor do fundo da barra</label>
+  <input type="color" id="corBarraFundo" value="#0f1a24">
+
+  <label>Cor da borda principal</label>
+  <input type="color" id="corBorda" value="#1e90ff">
+
+  <label>Cor do fundo principal</label>
+  <input type="color" id="corFundo" value="#0e141b">
+
+  <label>Largura do quadro (px)</label>
+  <input id="largura" value="560">
+
+  <label>Tamanho do texto</label>
+  <input id="fonteTexto" value="14">
+
+  <label>Tamanho do título</label>
+  <input id="fonteTitulo" value="22">
+
+  <div class="check">
+    <input type="checkbox" id="detalhes" checked> Detalhes da Conta
+  </div>
+  <textarea id="txtDetalhes">Não alterar dados
+Entrega imediata
+Tela privada
+Garantia de 30 dias</textarea>
+
+  <div class="check">
+    <input type="checkbox" id="condicoes" checked> Condições de Uso
+  </div>
+  <textarea id="txtCondicoes">Proibido revender ou compartilhar
+Uso indevido pode resultar na suspensão
+Dados de login não devem ser modificados</textarea>
+
+  <div class="check">
+    <input type="checkbox" id="reembolso" checked> Política de Reembolso
+  </div>
+  <textarea id="txtReembolso">Não há reembolso após ativação
+Suporte disponível em caso de dúvidas</textarea>
+
+  <button onclick="gerar()">Gerar</button>
+</div>
+
+<div class="preview-area">
+  <div id="preview"></div>
+
+  <div class="output">
+    <textarea id="codigo"></textarea>
+    <button onclick="copiar()">Copiar HTML</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+function bloco(titulo, texto){
+  return `
+  <div style="margin-bottom:18px">
+    <div style="font-weight:bold;margin-bottom:6px">${titulo}</div>
+    ${texto.split("\n").map(l => l.trim() ? `<div>${l}</div>` : "").join("")}
+  </div>`;
+}
+
+function gerar(){
+  const glow = corBorda.value + "66";
+  const glowBarra = corBarraBorda.value + "66";
+
+  const html = `
+<div style="
+margin:0 auto;
+background: linear-gradient(180deg, ${corBorda.value}22, ${corFundo.value});
+border:2px solid ${corBorda.value};
+border-radius:18px;
+padding:24px;
+width:${largura.value}px;
+color:#fff;
+font-family:Arial,Helvetica,sans-serif;
+font-size:${fonteTexto.value}px;
+box-shadow: 0 0 25px ${glow};
+">
+
+<div style="text-align:center;font-size:${fonteTitulo.value}px;font-weight:bold;margin-bottom:12px">
+${titulo.value}
+</div>
+
+<div style="
+border:1px solid ${corBarraBorda.value};
+background: linear-gradient(180deg, ${corBarraBorda.value}22, ${corBarraFundo.value});
+border-radius:8px;
+padding:10px 14px;
+margin-bottom:18px;
+box-shadow: 0 0 15px ${glowBarra};
+">
+${textoBarra.value}
+</div>
+
+${detalhes.checked ? bloco("📌 Detalhes da Conta", txtDetalhes.value) : ""}
+${condicoes.checked ? bloco("⚠️ Condições de Uso", txtCondicoes.value) : ""}
+${reembolso.checked ? bloco("💳 Política de Reembolso", txtReembolso.value) : ""}
+
+</div>`;
+
+  preview.innerHTML = html;
+  codigo.value = html.trim();
+}
+
+function copiar(){
+  codigo.select();
+  document.execCommand("copy");
+  alert("HTML copiado com sucesso!");
+}
+
+gerar(); // <<< ESSA LINHA FAZ A PRÉVIA JÁ APARECER AO ABRIR
+</script>
+
+</body>
+</html>
